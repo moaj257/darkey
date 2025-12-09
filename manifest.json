@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Darkey Focus & Dark Mode",
+  "description": "Auto dark mode for all sites plus a YouTube focus filter that highlights programming content.",
+  "version": "1.0.0",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scripts/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/darkey.jpg",
+    "32": "icons/darkey.jpg",
+    "48": "icons/darkey.jpg",
+    "128": "icons/darkey.jpg"
+  },
+  "action": {
+    "default_title": "Darkey",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/darkey.jpg",
+      "32": "icons/darkey.jpg",
+      "48": "icons/darkey.jpg",
+      "128": "icons/darkey.jpg"
+    }
+  }
+}
+
